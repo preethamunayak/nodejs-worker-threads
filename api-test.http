@@ -1,0 +1,145 @@
+###
+# Express Worker Threads API - Test Requests
+# Use with VS Code REST Client extension
+###
+
+@baseUrl = http://localhost:3000
+@apiUrl = {{baseUrl}}/api
+
+### Health Check
+GET {{apiUrl}}/health
+
+### Root Endpoint
+GET {{baseUrl}}/
+
+#################################
+# USER API ENDPOINTS
+#################################
+
+### Get All Users
+GET {{apiUrl}}/users
+
+### Get User by ID
+GET {{apiUrl}}/users/1
+
+### Create New User
+POST {{apiUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com"
+}
+
+### Create Another User
+POST {{apiUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Bob Smith",
+  "email": "bob@example.com"
+}
+
+### Update User
+PUT {{apiUrl}}/users/1
+Content-Type: application/json
+
+{
+  "name": "John Doe Updated",
+  "email": "john.updated@example.com"
+}
+
+### Delete User
+DELETE {{apiUrl}}/users/3
+
+### Get User Statistics
+GET {{apiUrl}}/users/stats
+
+#################################
+# FILE PROCESSING API ENDPOINTS
+#################################
+
+### Upload CSV File
+POST {{apiUrl}}/files/upload
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="sample-data.csv"
+Content-Type: text/csv
+
+< ./test-files/sample-data.csv
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Upload JSON File
+POST {{apiUrl}}/files/upload
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="sample-data.json"
+Content-Type: application/json
+
+< ./test-files/sample-data.json
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Upload Text File
+POST {{apiUrl}}/files/upload
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="sample-text.txt"
+Content-Type: text/plain
+
+< ./test-files/sample-text.txt
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Get All Jobs
+GET {{apiUrl}}/files/jobs
+
+### Get Job Status (Replace {jobId} with actual job ID from upload response)
+@jobId = your-job-id-here
+GET {{apiUrl}}/files/jobs/{{jobId}}
+
+### Clear Completed Jobs
+DELETE {{apiUrl}}/files/jobs/completed
+
+#################################
+# ERROR TESTING
+#################################
+
+### Invalid User Creation (Missing Email)
+POST {{apiUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Invalid User"
+}
+
+### Invalid User Creation (Invalid Email)
+POST {{apiUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Invalid User",
+  "email": "not-an-email"
+}
+
+### Get Non-existent User
+GET {{apiUrl}}/users/9999
+
+### Invalid User ID
+GET {{apiUrl}}/users/abc
+
+### Duplicate Email
+POST {{apiUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Duplicate",
+  "email": "john@example.com"
+}
+
+### Invalid File Upload (No File)
+POST {{apiUrl}}/files/upload
+
+### Non-existent Route
+GET {{apiUrl}}/nonexistent

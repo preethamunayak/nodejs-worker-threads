@@ -1,0 +1,69 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "name": "Laptop",
+            "category": "Electronics",
+            "price": 999.99,
+            "inStock": true,
+            "specifications": {
+                "processor": "Intel i7",
+                "ram": "16GB",
+                "storage": "512GB SSD"
+            }
+        },
+        {
+            "id": 2,
+            "name": "Smartphone",
+            "category": "Electronics",
+            "price": 699.99,
+            "inStock": true,
+            "specifications": {
+                "display": "6.5 inch OLED",
+                "camera": "48MP",
+                "battery": "4500mAh"
+            }
+        },
+        {
+            "id": 3,
+            "name": "Desk Chair",
+            "category": "Furniture",
+            "price": 249.99,
+            "inStock": false,
+            "specifications": {
+                "material": "Mesh and Steel",
+                "adjustable": true,
+                "warranty": "2 years"
+            }
+        },
+        {
+            "id": 4,
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price": 29.99,
+            "inStock": true,
+            "specifications": {
+                "connectivity": "Bluetooth",
+                "batteryLife": "6 months",
+                "dpi": "1600"
+            }
+        },
+        {
+            "id": 5,
+            "name": "Monitor",
+            "category": "Electronics",
+            "price": 349.99,
+            "inStock": true,
+            "specifications": {
+                "size": "27 inch",
+                "resolution": "2560x1440",
+                "refreshRate": "144Hz"
+            }
+        }
+    ],
+    "metadata": {
+        "totalProducts": 5,
+        "lastUpdated": "2026-02-17",
+        "currency": "USD"
+    }
+}
